@@ -16,6 +16,8 @@ import java.util.Map;
  */
 public class HanziSimilarListData implements IHanziSimilarListData {
 
+    private static final Object LOCK = new Object();
+
     private static volatile Map<String, List<String>> map = Guavas.newHashMap();
 
 
@@ -33,7 +35,7 @@ public class HanziSimilarListData implements IHanziSimilarListData {
             return;
         }
 
-        synchronized (map) {
+        synchronized (LOCK) {
             if(MapUtil.isEmpty(map)) {
                 List<String> lines = StreamUtil.readAllLines("/hanzi_similar_list.txt");
 
